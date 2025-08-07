@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProBuild - Crafting Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.47059;
+            color: #1d1d1f;
+            background: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        /* Apple-style Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(251, 251, 253, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+            z-index: 9999;
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        nav {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 44px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1d1d1f;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #1d1d1f;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        /* Dropdown Menu Styles */
+        .nav-item {
+            position: relative;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(251, 251, 253, 0.95);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 12px;
+            padding: 12px 0;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+            z-index: 1000;
+            margin-top: 8px;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 8px 20px;
+            color: #1d1d1f;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: all 0.2s ease;
+            border-radius: 0;
+        }
+
+        .dropdown a:hover {
+            opacity: 1;
+            background: rgba(0, 113, 227, 0.1);
+        }
+
+        .dropdown::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: rgba(251, 251, 253, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-bottom: none;
+            border-right: none;
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section - Apple Style */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 120px 22px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 8vw, 80px);
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 24px;
+            letter-spacing: -0.003em;
+            line-height: 1.05;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(19px, 4vw, 28px);
+            font-weight: 400;
+            color: #1d1d1f;
+            margin-bottom: 32px;
+            line-height: 1.381;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: #0071e3;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 400;
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+            margin-right: 16px;
+            margin-bottom: 16px;
+        }
+
+        .cta-primary:hover {
+            background: #0077ed;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 30px rgba(0, 113, 227, 0.3);
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            color: #0071e3;
+            border: 2px solid #0071e3;
+            padding: 14px 30px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 400;
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+            margin-bottom: 16px;
+        }
+
+        .cta-secondary:hover {
+            background: #0071e3;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 22px;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 16px;
+            letter-spacing: -0.003em;
+        }
+
+        .section-header p {
+            font-size: 21px;
+            color: #86868b;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.381;
+        }
+
+        .services-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .service-card {
+            background: #fafafa;
+            border-radius: 18px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: rgba(0, 0, 0, 0.04);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0071e3, #005bb5);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .service-content {
+            flex: 1;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+            letter-spacing: -0.003em;
+        }
+
+        .service-card p {
+            font-size: 17px;
+            color: #86868b;
+            line-height: 1.47059;
+        }
+
+        /* About Section */
+        .about {
+            background: #f5f5f7;
+            padding: 100px 22px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 24px;
+            letter-spacing: -0.003em;
+            line-height: 1.083;
+        }
+
+        .about-text p {
+            font-size: 19px;
+            color: #1d1d1f;
+            margin-bottom: 24px;
+            line-height: 1.421;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            font-size: 17px;
+            color: #1d1d1f;
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: #30d158;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .about-visual {
+            background: linear-gradient(135deg, #0071e3, #005bb5);
+            border-radius: 24px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #1d1d1f;
+            color: white;
+            padding: 100px 22px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h2 {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 700;
+            margin-bottom: 32px;
+            letter-spacing: -0.003em;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 17px;
+        }
+
+        .contact-item-icon {
+            width: 48px;
+            height: 48px;
+            background: #333336;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            font-size: 20px;
+        }
+
+        .contact-form {
+            background: #2c2c2e;
+            padding: 48px;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 17px;
+            color: #f5f5f7;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #424245;
+            border-radius: 12px;
+            font-size: 17px;
+            background: #1c1c1e;
+            color: white;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0071e3;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #0071e3;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background: #0077ed;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 30px rgba(0, 113, 227, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #f5f5f7;
+            padding: 48px 22px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #86868b;
+        }
+
+        /* Animations */
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(180deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 16px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(251, 251, 253, 0.95);
+                backdrop-filter: saturate(180%) blur(20px);
+                flex-direction: column;
+                padding: 24px 0;
+                gap: 0;
+                border-top: 1px solid rgba(0, 0, 0, 0.07);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 16px 24px;
+                font-size: 17px;
+            }
+
+            /* Hide dropdown on mobile */
+            .dropdown {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero {
+                padding: 100px 16px 60px;
+            }
+
+            .services,
+            .about,
+            .contact {
+                padding: 80px 16px;
+            }
+
+            .service-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 32px 24px;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .about-visual {
+                height: 300px;
+                font-size: 80px;
+            }
+
+            .contact-form {
+                padding: 32px 24px;
+            }
+
+            .section-header {
+                margin-bottom: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 16px 40px;
+            }
+
+            .cta-primary,
+            .cta-secondary {
+                display: block;
+                margin: 8px auto;
+                text-align: center;
+                max-width: 280px;
+            }
+
+            .service-card {
+                padding: 24px 16px;
+            }
+
+            .about-visual {
+                height: 250px;
+                font-size: 60px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">Company Name</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li class="nav-item">
+                    <a href="#services">Services</a>
+                    <div class="dropdown">
+                        <a href="#interior-painting">Interior Painting</a>
+                        <a href="#exterior-painting">Exterior Painting</a>
+                        <a href="#construction">Construction</a>
+                        <a href="#commercial">Commercial</a>
+                        <a href="#restoration">Restoration</a>
+                        <a href="#specialty-finishes">Specialty Finishes</a>
+                    </div>
+                </li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                    <polyline id="globalnav-menutrigger-bread-top" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 12, 16 12" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-top">
+                        <animate id="globalnav-anim-menutrigger-bread-top-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values="2 12, 16 12;2 9, 16 9;3.5 15, 15 3.5"></animate>
+                        <animate id="globalnav-anim-menutrigger-bread-top-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values="3.5 15, 15 3.5;2 9, 16 9;2 12, 16 12"></animate>
+                    </polyline>
+                    <polyline id="globalnav-menutrigger-bread-bottom" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" points="2 6, 16 6" class="globalnav-menutrigger-bread globalnav-menutrigger-bread-bottom">
+                        <animate id="globalnav-anim-menutrigger-bread-bottom-open" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values="2 6, 16 6;2 9, 16 9;3.5 3.5, 15 15"></animate>
+                        <animate id="globalnav-anim-menutrigger-bread-bottom-close" attributeName="points" keyTimes="0;0.5;1" dur="0.24s" begin="indefinite" fill="freeze" calcMode="spline" keySplines="0.42, 0, 1, 1;0, 0, 0.58, 1" values="3.5 3.5, 15 15;2 9, 16 9;2 6, 16 6"></animate>
+                    </polyline>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Crafting Excellence.</h1>
+            <p class="subtitle">Transform your space with premium painting and construction services. Where precision meets artistry.</p>
+            <div>
+                <a href="#contact" class="cta-primary">Get Free Quote</a>
+                <a href="#services" class="cta-secondary">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Our Services</h2>
+                <p>Professional craftsmanship backed by years of experience and attention to detail.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in-up" id="interior-painting">
+                    <div class="service-icon">🎨</div>
+                    <div class="service-content">
+                        <h3>Interior Painting</h3>
+                        <p>Premium interior painting services using the finest materials and expert techniques for lasting beauty.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in-up" id="exterior-painting">
+                    <div class="service-icon">🏠</div>
+                    <div class="service-content">
+                        <h3>Exterior Painting</h3>
+                        <p>Weather-resistant exterior coatings that protect and enhance your property's curb appeal.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in-up" id="construction">
+                    <div class="service-icon">🔨</div>
+                    <div class="service-content">
+                        <h3>Construction</h3>
+                        <p>Complete construction and remodeling services from concept to completion with precision craftsmanship.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in-up" id="commercial">
+                    <div class="service-icon">🏢</div>
+                    <div class="service-content">
+                        <h3>Commercial</h3>
+                        <p>Professional commercial painting and construction with minimal disruption to your business operations.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in-up" id="restoration">
+                    <div class="service-icon">🔧</div>
+                    <div class="service-content">
+                        <h3>Restoration</h3>
+                        <p>Expert repair and restoration services to bring your property back to its original beauty and function.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in-up" id="specialty-finishes">
+                    <div class="service-icon">✨</div>
+                    <div class="service-content">
+                        <h3>Specialty Finishes</h3>
+                        <p>Custom decorative finishes and artistic treatments that add unique character to your space.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-in-up">
+                    <h2>Excellence in Every Detail</h2>
+                    <p>For over 15 years, we've been transforming homes and businesses throughout San Diego County with unmatched quality and craftsmanship.</p>
+                    <p>We believe in doing things right the first time, using only premium materials and proven techniques that ensure your investment stands the test of time.</p>
+                    <ul class="features-list">
+                        <li>Licensed & Fully Insured</li>
+                        <li>Premium Materials Only</li>
+                        <li>Satisfaction Guaranteed</li>
+                        <li>Clean, Professional Service</li>
+                        <li>Competitive Pricing</li>
+                    </ul>
+                </div>
+                <div class="about-visual fade-in-up">
+                    🏗️
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info fade-in-up">
+                    <h2>Let's Paint Something Amazing</h2>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📧</div>
+                        <div>
+                            <div>email</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📱</div>
+                        <div>
+                            <div>Phone #</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div>
+                            <div>San Diego County, CA</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">🕒</div>
+                        <div>
+                            <div>Available Time...</div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form fade-in-up" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Needed</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="interior-painting">Interior Painting</option>
+                            <option value="exterior-painting">Exterior Painting</option>
+                            <option value="construction">Construction & Remodeling</option>
+                            <option value="commercial">Commercial Services</option>
+                            <option value="restoration">Restoration</option>
+                            <option value="specialty">Specialty Finishes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Request Free Quote</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Iain Bustillos.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle with Apple-style animation
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNavLinks = document.getElementById('navLinks');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            mobileNavLinks.classList.toggle('active');
+            
+            if (isMenuOpen) {
+                document.getElementById('globalnav-anim-menutrigger-bread-top-open').beginElement();
+                document.getElementById('globalnav-anim-menutrigger-bread-bottom-open').beginElement();
+            } else {
+                document.getElementById('globalnav-anim-menutrigger-bread-top-close').beginElement();
+                document.getElementById('globalnav-anim-menutrigger-bread-bottom-close').beginElement();
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileNavLinks.classList.remove('active');
+                document.getElementById('globalnav-anim-menutrigger-bread-top-close').beginElement();
+                document.getElementById('globalnav-anim-menutrigger-bread-bottom-close').beginElement();
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 60;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('.submit-btn');
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you for your quote request! We\'ll contact you within 24 hours to schedule your free estimate.');
+                form.reset();
+                submitBtn.textContent = 'Request Free Quote';
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add staggered animation delays
+        document.querySelectorAll('.service-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(251, 251, 253, 0.9)';
+                header.style.borderBottomColor = 'rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(251, 251, 253, 0.8)';
+                header.style.borderBottomColor = 'rgba(0, 0, 0, 0.07)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
